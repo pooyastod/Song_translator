@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Song Translator</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-one"></div>
+    <div class="bg-orb orb-two"></div>
+    <main class="app">
+      <header class="header">
+        <div>
+          <h1>Song Translator</h1>
+          <p>Search songs, load lyrics, and compare originals with translations.</p>
+        </div>
+        <button id="theme-toggle" type="button" class="theme-toggle">Night Mode</button>
+      </header>
+
+      <section class="panel">
+        <div class="search-block">
+          <h2>Find Song</h2>
+          <p>Search by title, artist, or both, then select the right match.</p>
+          <div class="row two search-row">
+            <input
+              type="text"
+              id="song-query"
+              placeholder="e.g. Bohemian Rhapsody Queen"
+            />
+            <button type="button" id="search-btn">Search Songs</button>
+          </div>
+          <p id="search-status" class="status"></p>
+          <ul id="match-list" class="match-list"></ul>
+        </div>
+      </section>
+
+      <section class="panel">
+        <form id="translate-form">
+          <div class="song-preview">
+            <img
+              id="cover-image"
+              src="https://placehold.co/240x240?text=No+Cover"
+              alt="Song cover art"
+            />
+            <div class="song-preview-meta">
+              <h3 id="cover-title">No song selected</h3>
+              <p id="cover-artist">Search and select a song to load artwork and lyrics.</p>
+            </div>
+          </div>
+
+          <div class="row two">
+            <label>
+              Song title
+              <input type="text" id="title" placeholder="e.g. Hallelujah" />
+            </label>
+            <label>
+              Artist
+              <input type="text" id="artist" placeholder="e.g. Leonard Cohen" />
+            </label>
+          </div>
+
+          <div class="row two">
+            <label>
+              Source language
+              <select id="source-language"></select>
+            </label>
+            <label>
+              Target language
+              <select id="target-language"></select>
+            </label>
+          </div>
+
+          <label>
+            Lyrics
+            <textarea
+              id="lyrics"
+              rows="14"
+              required
+              placeholder="Paste your lyrics here, or search and auto-load them..."
+            ></textarea>
+          </label>
+
+          <button type="submit" id="translate-btn">Translate</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="result-head">
+          <h2>Lyrics Comparison</h2>
+          <div class="result-actions">
+            <button id="print-btn" type="button">Export PDF</button>
+            <button id="copy-btn" type="button">Copy</button>
+          </div>
+        </div>
+        <div class="lyrics-columns">
+          <div class="lyrics-col">
+            <h3>Original</h3>
+            <pre id="original-output">Original lyrics will appear here.</pre>
+          </div>
+          <div class="lyrics-col">
+            <h3>Translation</h3>
+            <pre id="translated-output">Translated lyrics will appear here.</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

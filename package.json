@@ -1,0 +1,20 @@
+{
+  "name": "song-translator",
+  "version": "1.0.0",
+  "description": "Translate song lyrics between languages.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "bot": "node telegram-bot.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "arabic-persian-reshaper": "1.0.1",
+    "express": "^4.21.2",
+    "node-telegram-bot-api": "^0.66.0",
+    "pdfkit": "^0.17.2"
+  }
+}
